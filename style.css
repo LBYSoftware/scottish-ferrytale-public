@@ -46,3 +46,17 @@ footer img { width: 160px; height: auto; display: block; margin: 0 auto 8px; }
 .get a:hover { filter: brightness(1.1); }
 .get span { color: var(--soft); font-size: .9rem; }
 @media (prefers-color-scheme: dark) { .get a { color: #12211f; } }
+/* App screenshot gallery */
+.screenshots { margin: 1.8rem 0 2.2rem; }
+.screenshots h2 { margin-bottom: .35rem; }
+.screenshots > p { margin: 0 0 1rem; color: var(--soft); }
+.screenshots .screenshots-hint { display: none; font-size: .85rem; margin-bottom: .65rem; }
+.screenshots-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.screenshots-gallery a { display: block; border-radius: 14px; overflow: hidden; background: var(--alt); border: 1px solid var(--line); }
+.screenshots-gallery img { display: block; width: 100%; height: auto; aspect-ratio: 760 / 1651; }
+.screenshots-gallery a:focus-visible, .screenshots-gallery:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+@media (max-width: 600px) {
+  .screenshots .screenshots-hint { display: block; }
+  .screenshots-gallery { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(75%, 265px); overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 4px 12px; gap: 12px; }
+  .screenshots-gallery a { scroll-snap-align: start; }
+}
